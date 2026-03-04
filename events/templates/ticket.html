@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #4a90e2;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .ticket-card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .ticket-card p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        img {
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        a {
+            display: inline-block;
+            margin: 10px 5px;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #4a90e2;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #357ABD;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Ticket</h2>
+
+<div class="ticket-card">
+    <p>Name: {{ attendee.name }}</p>
+    <p>Email: {{ attendee.email }}</p>
+    <p>Event: {{ attendee.event }}</p>
+
+    <img src="{{ attendee.qr_code.url }}" width="200" alt="QR Code">
+
+    <br>
+    <a href="{{ attendee.qr_code.url }}" download>Download Ticket</a>
+    <br>
+    <a href="{% url 'home' %}">Go to Homepage</a>
+</div>
+
+</body>
+</html>
