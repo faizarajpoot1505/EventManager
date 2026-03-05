@@ -3,6 +3,7 @@ from .forms import EventForm, AttendeeForm
 from django.http import HttpResponse
 from .models import Event, Attendee
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def home(request):
@@ -21,7 +22,7 @@ def create_event(request):
         form = EventForm() 
     return render(request, 'events/create_event.html', {'form': form})
 
-
+@login_required
 def register_event(request):
     if request.method == 'POST':
         form = AttendeeForm(request.POST)
