@@ -1,140 +1,129 @@
 <!DOCTYPE html>
-
 <html>
 <head>
     <title>Events</title>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            color: #333;
-            margin: 0;
-            padding: 0 20px;
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            margin:0;
+            padding:20px;
         }
 
-```
-    h1 {
-        color: #4a90e2;
-        text-align: center;
-        margin-top: 20px;
-    }
+        h1{
+            text-align:center;
+            color:#4a90e2;
+        }
 
-    /* login area */
-    .auth {
-        text-align: right;
-        margin-top: 15px;
-    }
+        .login-box{
+            text-align:center;
+            margin-top:80px;
+        }
 
-    .auth a {
-        text-decoration: none;
-        background-color: #4a90e2;
-        color: white;
-        padding: 6px 12px;
-        border-radius: 5px;
-    }
+        .login-btn{
+            display:block;
+            width:220px;
+            margin:10px auto;
+            padding:10px;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
 
-    .auth p {
-        display: inline;
-        margin-right: 10px;
-        font-weight: bold;
-    }
+        .google{ background:#db4437; }
+        .facebook{ background:#1877f2; }
+        .github{ background:#333; }
 
-    p.message {
-        color: #2d8659;
-        font-weight: bold;
-        background-color: #e0f2e9;
-        padding: 10px;
-        border-radius: 5px;
-        width: fit-content;
-        margin: 10px auto;
-        text-align: center;
-    }
+        .auth{
+            text-align:right;
+        }
 
-    .event-card {
-        border: 1px solid #dcdcdc;
-        padding: 15px;
-        margin: 15px 0;
-        border-radius: 10px;
-        background-color: #ffffff;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
+        .event-card{
+            background:white;
+            padding:15px;
+            margin:15px auto;
+            width:500px;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(44, 42, 42, 0.1);
+        }
 
-    .event-card h3 {
-        color: #4a90e2;
-        margin: 0 0 10px 0;
-    }
+        .event-card a{
+            background:#4a90e2;
+            color:white;
+            padding:6px 12px;
+            text-decoration:none;
+            border-radius:4px;
+        }
 
-    .event-card p {
-        margin: 5px 0;
-    }
+        #create-event{
+            display:block;
+            width:150px;
+            margin:20px auto;
+            text-align:center;
+            background:#4a90e2;
+            color:white;
+            padding:10px;
+            text-decoration:none;
+            border-radius:5px;
+        }
 
-    .event-card a {
-        display: inline-block;
-        text-decoration: none;
-        color: #ffffff;
-        background-color: #4a90e2;
-        padding: 8px 15px;
-        border-radius: 5px;
-        margin-top: 10px;
-    }
-
-    a#create-event {
-        display: block;
-        width: max-content;
-        margin: 20px auto;
-        text-decoration: none;
-        color: #ffffff;
-        background-color: #4a90e2;
-        padding: 10px 20px;
-        border-radius: 5px;
-        text-align: center;
-    }
-</style>
-```
-
+    </style>
 </head>
 
 <body>
 
-<div class="auth">
 {% if user.is_authenticated %}
-    <p>Welcome {{ user.username }}</p>
+
+<div class="auth">
+    Welcome {{ user.username }} |
     <a href="/accounts/logout/">Logout</a>
-{% else %}
-    <a href="/accounts/login/">Login</a>
-{% endif %}
 </div>
 
 <h1>Available Events</h1>
-
-{% if messages %}
-{% for message in messages %} <p class="message">{{ message }}</p>
-{% endfor %}
-{% endif %}
 
 {% for event in events %}
 
 <div class="event-card">
 
-```
 <h3>{{ event.title }}</h3>
 
 <p>Date: {{ event.date }}</p>
 <p>Location: {{ event.location }}</p>
 
-{% if user.is_authenticated %}
-    <a href="/events/register/">Register</a>
-{% else %}
-    <a href="/accounts/login/">Login to Register</a>
-{% endif %}
-```
+<a href="/events/register/">Register</a>
 
 </div>
+
 {% empty %}
-<p>No events available.</p>
+
+<p style="text-align:center;">No events available</p>
+
 {% endfor %}
 
 <a id="create-event" href="{% url 'create_event' %}">Create Event</a>
+
+{% else %}
+
+<div class="login-box">
+
+<h1>Login to Continue</h1>
+
+<a class="login-btn google" href="/accounts/google/login/">
+Login with Google
+</a>
+
+<a class="login-btn facebook" href="/accounts/facebook/login/">
+Login with Facebook
+</a>
+
+<a class="login-btn github" href="/accounts/github/login/">
+Login with GitHub
+</a>
+
+</div>
+
+{% endif %}
 
 </body>
 </html>
